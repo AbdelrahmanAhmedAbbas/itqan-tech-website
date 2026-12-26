@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#FCFBF9" />
+    <meta name="theme-color" content="#09090B" />
     <!-- Ad landing page for the Saudi test. Kept out of search and the sitemap. -->
     <meta name="robots" content="noindex, nofollow" />
     <title>إتقان تك | نظام واحد مبني على طريقة شغل شركتك</title>
@@ -13,8 +13,40 @@
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href="/fonts/inter-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/plex-arabic-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin />
     <style>
+      /* Arabic: IBM Plex Sans Arabic for reading and headings, Markazi Text for the
+         short sand emphasis (the Arabic counterpart of the site's Playfair italic).
+         Latin and digits stay in Inter, as on the main site. All self-hosted. */
+      @font-face {
+        font-family: "Plex Arabic";
+        src: url("/fonts/plex-arabic-400.woff2") format("woff2");
+        font-weight: 400;
+        font-display: swap;
+        unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+      }
+      @font-face {
+        font-family: "Plex Arabic";
+        src: url("/fonts/plex-arabic-600.woff2") format("woff2");
+        font-weight: 600;
+        font-display: swap;
+        unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+      }
+      @font-face {
+        font-family: "Plex Arabic";
+        src: url("/fonts/plex-arabic-700.woff2") format("woff2");
+        font-weight: 700;
+        font-display: swap;
+        unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+      }
+      @font-face {
+        font-family: Markazi;
+        src: url("/fonts/markazi-600.woff2") format("woff2");
+        font-weight: 600;
+        font-display: swap;
+        unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+      }
       @font-face {
         font-family: Inter;
         src: url("/fonts/inter-400.woff2") format("woff2");
@@ -33,26 +65,34 @@
         font-weight: 400;
         font-display: swap;
       }
-      /* Site tokens, light theme. Inter covers Latin and digits; Arabic uses the device's own face. */
+
+      /* Site tokens: dark Void, Itqan Blue actions, warm sand accents, Warm Paper breaks. */
       :root {
-        --void: #fcfbf9;
-        --surface: #f0f1f5;
-        --panel: #f5f5f7;
-        --line: #d3d5dc;
-        --text: #15151b;
-        --muted: #555965;
+        --void: #09090b;
+        --void-panel: #111114;
+        --void-line: #26272e;
+        --on-void: #f4f2ee;
+        --on-void-muted: #a9a9b2;
+        --paper: #f7f5f2;
+        --paper-bright: #fcfbf9;
+        --paper-line: #dcd7cd;
+        --ink: #15151b;
+        --ink-muted: #555965;
         --blue: #185adb;
         --blue-deep: #1249b8;
         --sand: #805b2e;
         --sand-light: #d9b98f;
-        --paper: #f4f1ec;
-        --night: #09090b;
-        --night-line: #292b32;
-        --night-muted: #a6a6af;
-        --live: #16794c;
+        --live: #1f9d63;
         --ease: cubic-bezier(0.22, 1, 0.36, 1);
-        --font: Inter, system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", Tahoma, sans-serif;
+        --font: "Plex Arabic", Inter, system-ui, "Segoe UI", Tahoma, sans-serif;
+        --display: Markazi, "Plex Arabic", Inter, serif;
         --mono: JetBrains, ui-monospace, monospace;
+        --text-small: 0.875rem;
+        --text-body: 1.0625rem;
+        --text-lead: clamp(1.0625rem, 2.2vw, 1.25rem);
+        --text-h3: 1.1875rem;
+        --text-h2: clamp(1.7rem, 4.8vw, 2.6rem);
+        --text-h1: clamp(2.2rem, 7.6vw, 3.9rem);
         --gutter: clamp(1.25rem, 4.5vw, 2.75rem);
       }
       *,
@@ -67,11 +107,11 @@
       body {
         margin: 0;
         background: var(--void);
-        color: var(--text);
+        color: var(--ink);
         font-family: var(--font);
-        font-size: 1.0625rem;
-        line-height: 1.85;
-        padding-bottom: 5rem;
+        font-size: var(--text-body);
+        line-height: 1.8;
+        font-kerning: normal;
       }
       h1,
       h2,
@@ -100,67 +140,103 @@
         outline-offset: 3px;
         border-radius: 3px;
       }
+      .on-dark :focus-visible {
+        outline-color: var(--sand-light);
+      }
       .container {
-        max-width: 73rem;
+        max-width: 72rem;
         margin-inline: auto;
         padding-inline: var(--gutter);
       }
       .section {
-        padding-block: clamp(3.5rem, 9vw, 7rem);
+        padding-block: clamp(3.75rem, 9vw, 6.5rem);
+      }
+      .paper {
+        background: var(--paper);
+      }
+      .bright {
+        background: var(--paper-bright);
+      }
+      .on-dark {
+        background: var(--void);
+        color: var(--on-void);
       }
       h1,
       h2 {
         font-weight: 700;
-        line-height: 1.3;
         text-wrap: balance;
       }
       h1 {
-        font-size: clamp(2rem, 6.4vw, 3.35rem);
+        font-size: var(--text-h1);
+        line-height: 1.24;
       }
       h2 {
-        font-size: clamp(1.65rem, 4.6vw, 2.7rem);
-        max-width: 24ch;
+        font-size: var(--text-h2);
+        line-height: 1.32;
+        max-width: 22ch;
       }
+      h3 {
+        font-size: var(--text-h3);
+        font-weight: 700;
+        line-height: 1.5;
+      }
+      /* Editorial emphasis: a few words per heading, never whole headings. */
       em {
         font-style: normal;
+        font-family: var(--display);
+        font-weight: 600;
+        font-size: 1.13em;
+        line-height: 1;
         color: var(--sand);
+      }
+      .on-dark em {
+        color: var(--sand-light);
       }
       .eyebrow {
         display: flex;
         align-items: center;
         gap: 0.6rem;
-        font-size: 0.8125rem;
-        font-weight: 500;
+        font-size: var(--text-small);
+        font-weight: 600;
+        line-height: 1.5;
         color: var(--sand);
-        margin-bottom: 1.25rem;
+        margin-bottom: 1.1rem;
       }
       .eyebrow::before {
         content: "";
-        width: 0.3rem;
-        height: 0.3rem;
-        background: var(--sand);
+        width: 0.32rem;
+        height: 0.32rem;
+        background: currentColor;
         flex: none;
       }
-      .latin {
+      .on-dark .eyebrow {
+        color: var(--sand-light);
+      }
+      .num {
         font-family: var(--mono);
-        font-size: 0.72rem;
+        font-size: 0.75rem;
         letter-spacing: 0.08em;
         direction: ltr;
         unicode-bidi: isolate;
+        color: var(--sand);
+      }
+      .on-dark .num {
+        color: var(--sand-light);
       }
 
-      /* Buttons and links, as on the main site */
+      /* Actions */
       .button {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 0.85rem;
+        gap: 0.7rem;
+        min-height: 3.25rem;
         background: var(--blue);
         color: #fafafa;
         border: 1px solid var(--blue);
-        border-radius: 5px;
-        padding: 0.95rem 1.35rem;
-        font-size: 1rem;
+        border-radius: 6px;
+        padding: 0.8rem 1.5rem;
+        font-size: 1.0625rem;
         font-weight: 600;
         line-height: 1.4;
         text-decoration: none;
@@ -172,33 +248,45 @@
         background: var(--blue-deep);
         transform: translateY(-2px);
       }
+      .button:active {
+        transform: translateY(0);
+      }
       .button svg {
-        width: 1.2rem;
-        height: 1.2rem;
+        width: 1.3rem;
+        height: 1.3rem;
         flex: none;
+      }
+      .button.small {
+        min-height: 2.6rem;
+        padding: 0.45rem 1.05rem;
+        font-size: 0.9375rem;
       }
       .text-link {
         display: inline-flex;
         align-items: center;
         gap: 0.45rem;
-        color: var(--blue);
         font-weight: 600;
-        font-size: 0.95rem;
+        font-size: 0.9375rem;
+        color: var(--blue);
         text-decoration: underline;
-        text-underline-offset: 0.35em;
+        text-underline-offset: 0.4em;
         text-decoration-thickness: 1px;
+      }
+      .on-dark .text-link {
+        color: var(--sand-light);
       }
       .text-link svg {
         width: 0.9rem;
         height: 0.9rem;
+        flex: none;
       }
 
-      /* Owner notice: only until the WhatsApp number is set */
+      /* Owner notice: shows only if the WhatsApp number is missing */
       #setup {
         display: none;
-        background: var(--night);
-        color: #fafafa;
-        font: 500 0.85rem/1.6 var(--font);
+        background: var(--sand-light);
+        color: var(--ink);
+        font: 500 0.85rem/1.6 Inter, sans-serif;
         padding: 0.6rem var(--gutter);
         direction: ltr;
         text-align: left;
@@ -208,41 +296,24 @@
       }
 
       /* Header */
-      .site-header {
-        border-bottom: 1px solid var(--line);
-        background: var(--void);
-      }
       .site-header .container {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 1rem;
-        padding-block: 0.85rem;
+        padding-block: 1rem;
       }
       .brand img {
-        height: 2.9rem;
+        height: 2.75rem;
         width: auto;
       }
-      .header-actions {
-        display: flex;
-        align-items: center;
-        gap: 1.25rem;
-      }
-      .header-actions .button {
+      .site-header .button {
         display: none;
-        padding: 0.7rem 1.1rem;
-        font-size: 0.9rem;
-      }
-      .lang-link {
-        font-size: 0.85rem;
-        color: var(--muted);
-        text-underline-offset: 0.3em;
       }
 
       /* Hero */
       .hero {
         position: relative;
-        border-bottom: 1px solid var(--line);
         overflow: hidden;
       }
       .hero::before {
@@ -250,221 +321,310 @@
         position: absolute;
         inset: 0;
         background:
-          linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 / 5rem 5rem,
-          linear-gradient(to bottom, var(--line) 1px, transparent 1px) 0 0 / 5rem 5rem;
-        opacity: 0.35;
-        -webkit-mask-image: radial-gradient(ellipse at 15% 60%, #000, transparent 65%);
-        mask-image: radial-gradient(ellipse at 15% 60%, #000, transparent 65%);
+          linear-gradient(to right, rgb(217 185 143 / 0.09) 1px, transparent 1px) 0 0 / 4.5rem 4.5rem,
+          linear-gradient(to bottom, rgb(217 185 143 / 0.09) 1px, transparent 1px) 0 0 / 4.5rem 4.5rem;
+        -webkit-mask-image: radial-gradient(ellipse 90% 70% at 20% 45%, #000, transparent 75%);
+        mask-image: radial-gradient(ellipse 90% 70% at 20% 45%, #000, transparent 75%);
+        pointer-events: none;
+      }
+      .hero > * {
+        position: relative;
       }
       .hero-layout {
-        position: relative;
         display: grid;
-        gap: 2.75rem;
-        padding-block: clamp(2rem, 6vw, 4.5rem) clamp(2.5rem, 6vw, 4.5rem);
+        gap: 3rem;
+        padding-block: clamp(1.5rem, 5vw, 3.5rem) clamp(2.75rem, 6vw, 4.5rem);
+      }
+      .hero-copy > * {
+        animation: rise 0.8s var(--ease) both;
+      }
+      .hero-copy > :nth-child(2) {
+        animation-delay: 0.06s;
+      }
+      .hero-copy > :nth-child(3) {
+        animation-delay: 0.12s;
+      }
+      .hero-copy > :nth-child(4) {
+        animation-delay: 0.18s;
+      }
+      .hero-copy > :nth-child(5) {
+        animation-delay: 0.24s;
       }
       .hero-description {
-        font-size: clamp(1.0625rem, 2.1vw, 1.2rem);
-        color: var(--muted);
-        max-width: 33rem;
-        margin-block: 1.4rem 2rem;
+        font-size: var(--text-lead);
+        line-height: 1.85;
+        color: var(--on-void-muted);
+        max-width: 34rem;
+        margin-block: 1.35rem 1.9rem;
+      }
+      .hero .button {
+        width: 100%;
       }
       .hero-micro {
-        font-size: 0.9rem;
-        color: var(--muted);
-        margin-top: 1rem;
+        font-size: var(--text-small);
+        color: var(--on-void-muted);
+        margin-top: 0.85rem;
+        text-align: center;
+      }
+      .assurances {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.4rem;
+        margin-top: 1.9rem;
+        padding-top: 1.4rem;
+        border-top: 1px solid var(--void-line);
+        font-size: var(--text-small);
+        font-weight: 600;
+        color: var(--on-void);
+      }
+      .assurances li {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .assurances svg {
+        width: 1rem;
+        height: 1rem;
+        color: var(--sand-light);
+        flex: none;
       }
 
-      /* Hero visual: today's files, then the real system */
+      /* Hero visual: today's scattered work, then one real system */
       .hero-visual {
         display: grid;
-        gap: 1rem;
+        gap: 0.9rem;
       }
       .stage-label {
-        font-size: 0.8rem;
-        font-weight: 600;
-        color: var(--muted);
         display: flex;
         align-items: center;
-        gap: 0.6rem;
+        gap: 0.7rem;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--sand-light);
       }
       .stage-label::after {
         content: "";
         flex: 1;
         height: 1px;
-        background: var(--line);
+        background: var(--void-line);
       }
-      .files {
+      .chaos {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.5rem;
+        align-items: center;
+        gap: 0.6rem 0.5rem;
+        padding-block: 0.35rem 0.6rem;
       }
-      .files li {
+      .chaos > * {
+        animation: rise 0.8s var(--ease) both;
+      }
+      .chip {
         display: inline-flex;
         align-items: center;
         gap: 0.45rem;
         direction: ltr;
-        border: 1px solid var(--line);
-        background: var(--panel);
-        border-radius: 4px;
-        padding: 0.35rem 0.6rem;
-        font-size: 0.8rem;
-        color: var(--muted);
-        animation: settle 0.7s var(--ease) both;
+        border: 1px solid var(--void-line);
+        background: var(--void-panel);
+        border-radius: 5px;
+        padding: 0.35rem 0.65rem;
+        font-size: 0.8125rem;
+        line-height: 1.5;
+        color: var(--on-void-muted);
       }
-      .files li:nth-child(2) {
-        animation-delay: 0.07s;
-      }
-      .files li:nth-child(3) {
-        animation-delay: 0.14s;
-      }
-      .files li:nth-child(4) {
-        animation-delay: 0.21s;
-      }
-      .files li::before {
+      .chip::before {
         content: "X";
-        width: 1rem;
-        height: 1rem;
-        border-radius: 2px;
-        background: var(--live);
+        width: 1.05rem;
+        height: 1.05rem;
+        border-radius: 3px;
+        background: #1d6f42;
         color: #fff;
-        font: 700 0.62rem/1rem Inter, sans-serif;
+        font: 700 0.62rem/1.05rem Inter, sans-serif;
         text-align: center;
         flex: none;
       }
-      .capture {
-        border: 1px solid var(--line);
-        border-radius: 8px;
+      .chip:nth-child(1) {
+        rotate: -2.5deg;
+      }
+      .chip:nth-child(2) {
+        rotate: 1.8deg;
+        animation-delay: 0.08s;
+      }
+      .chip:nth-child(3) {
+        rotate: -1.2deg;
+        animation-delay: 0.16s;
+      }
+      .bubble {
+        background: #12372a;
+        color: #e7f3ec;
+        border-radius: 12px 12px 12px 3px;
+        padding: 0.4rem 0.8rem;
+        font-size: 0.875rem;
+        line-height: 1.6;
+        rotate: 1.5deg;
+        animation-delay: 0.24s;
+      }
+      .frame {
+        border: 1px solid var(--void-line);
+        border-radius: 10px;
         overflow: hidden;
-        background: var(--surface);
-        box-shadow: 0 1.5rem 3rem -2rem rgb(21 21 27 / 0.35);
-        animation: settle 0.9s 0.25s var(--ease) both;
+        background: var(--void-panel);
+        box-shadow: 0 2.5rem 4rem -2.5rem rgb(0 0 0 / 0.9);
+        animation: rise 1s 0.3s var(--ease) both;
       }
       .hero-visual figcaption {
-        font-size: 0.82rem;
-        color: var(--muted);
+        font-size: 0.8125rem;
+        color: var(--on-void-muted);
       }
-      @keyframes settle {
-        /* Movement only: the content stays visible even if the animation never runs. */
+      @keyframes rise {
+        /* Movement only: content stays readable even if the animation never runs. */
         from {
-          transform: translateY(0.9rem);
+          transform: translateY(1rem);
         }
         to {
           transform: none;
         }
       }
 
-      /* Problem grid */
+      /* Proof strip under the hero */
+      .proof-strip {
+        border-top: 1px solid var(--void-line);
+      }
+      .proof-strip .container {
+        display: grid;
+        gap: 0.7rem;
+        padding-block: 1.25rem;
+        font-size: var(--text-small);
+      }
+      .proof-strip a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        color: var(--on-void);
+        text-decoration: none;
+      }
+      .proof-strip .label {
+        color: var(--on-void-muted);
+      }
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .status::before {
+        content: "";
+        width: 0.45rem;
+        height: 0.45rem;
+        border-radius: 50%;
+        background: var(--sand-light);
+      }
+      .status.is-live::before {
+        background: var(--live);
+      }
+
+      /* Problem */
       .heading-row {
         display: grid;
         gap: 1rem;
         margin-bottom: 2.5rem;
       }
       .heading-row > p {
-        color: var(--muted);
+        color: var(--ink-muted);
         max-width: 30rem;
       }
       .pain-grid {
         display: grid;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: var(--panel);
+        border: 1px solid var(--paper-line);
+        border-radius: 10px;
+        background: var(--paper-bright);
         overflow: hidden;
       }
       .pain-item {
-        padding: 1.4rem 1.35rem 1.5rem;
-        border-bottom: 1px solid var(--line);
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: baseline;
+        gap: 1rem;
+        padding: 1.3rem 1.35rem;
+        border-bottom: 1px solid var(--paper-line);
       }
       .pain-item:last-child {
         border-bottom: 0;
       }
-      .pain-item-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 1.4rem;
-        color: var(--muted);
-      }
-      .pain-item-top svg {
-        width: 1.2rem;
-        height: 1.2rem;
-        opacity: 0.6;
-      }
       .pain-item p {
+        font-size: 1.125rem;
         font-weight: 600;
-        line-height: 1.7;
+        line-height: 1.65;
       }
       .problem-closing {
-        display: flex;
-        gap: 0.7rem;
-        align-items: center;
-        margin-top: 1.4rem;
-        color: var(--muted);
+        text-wrap: balance;
+        margin-top: 1.5rem;
+        font-size: 1.125rem;
+        color: var(--ink-muted);
       }
-      .problem-closing svg {
-        width: 1rem;
-        height: 1rem;
-        color: var(--sand);
-        flex: none;
+      .problem-closing b {
+        color: var(--ink);
+        font-weight: 700;
       }
 
-      /* What we build: from → to rows */
+      /* What we build: today → with the system */
       .capabilities {
         margin-top: 2.5rem;
-        border-top: 1px solid var(--line);
+        border-top: 1px solid var(--paper-line);
+      }
+      .capability-head {
+        display: none;
       }
       .capability-row {
         display: grid;
-        gap: 0.4rem;
-        padding-block: 1.15rem;
-        border-bottom: 1px solid var(--line);
-      }
-      .capability-row h3 {
-        font-size: 1.08rem;
-        font-weight: 600;
+        gap: 0.35rem;
+        padding-block: 1.25rem;
+        border-bottom: 1px solid var(--paper-line);
       }
       .capability-row .from {
-        color: var(--muted);
-        font-size: 0.95rem;
+        color: var(--ink-muted);
+        font-size: 1rem;
+      }
+      .capability-row .from::before {
+        content: "اليوم: ";
+        font-weight: 600;
       }
       .capability-row .to {
         display: flex;
         align-items: center;
         gap: 0.6rem;
         color: var(--sand);
-        font-size: 0.95rem;
-        font-weight: 500;
+        font-weight: 600;
       }
       .capability-row .to svg {
-        width: 0.95rem;
-        height: 0.95rem;
+        width: 1rem;
+        height: 1rem;
         flex: none;
       }
       .ai-note {
-        margin-top: 1.4rem;
-        font-weight: 600;
+        margin-top: 1.5rem;
+        font-size: 1.125rem;
+        font-weight: 700;
       }
 
       /* Work */
-      .work-section {
-        background: var(--surface);
-        border-block: 1px solid var(--line);
-      }
       .projects-grid {
         display: grid;
         gap: 1.5rem;
         margin-top: 2.5rem;
       }
       .project-card {
-        background: var(--void);
-        border: 1px solid var(--line);
-        border-radius: 8px;
+        background: var(--void-panel);
+        border: 1px solid var(--void-line);
+        border-radius: 10px;
         overflow: hidden;
         display: flex;
         flex-direction: column;
       }
       .project-card > img {
-        border-bottom: 1px solid var(--line);
         width: 100%;
+        border-bottom: 1px solid var(--void-line);
       }
       .project-body {
         padding: 1.4rem 1.35rem 1.6rem;
@@ -477,191 +637,215 @@
         align-items: center;
         justify-content: space-between;
         gap: 1rem;
-        margin-bottom: 0.9rem;
-        font-size: 0.82rem;
-        color: var(--muted);
+        margin-bottom: 1rem;
+        font-size: var(--text-small);
+        color: var(--on-void-muted);
       }
       .status-chip {
         display: inline-flex;
         align-items: center;
         gap: 0.45rem;
-        border: 1px solid var(--line);
+        border: 1px solid var(--void-line);
         border-radius: 999px;
-        padding: 0.15rem 0.7rem;
+        padding: 0.1rem 0.75rem;
         font-weight: 600;
-        color: var(--text);
+        color: var(--on-void);
       }
       .status-chip::before {
         content: "";
-        width: 0.42rem;
-        height: 0.42rem;
+        width: 0.45rem;
+        height: 0.45rem;
         border-radius: 50%;
-        background: var(--sand);
+        background: var(--sand-light);
       }
       .status-chip.is-live::before {
         background: var(--live);
       }
       .project-card h3 {
-        font-size: 1.25rem;
-        font-weight: 700;
-        line-height: 1.5;
+        font-size: 1.3125rem;
       }
       .project-card h3 span {
         display: block;
-        font-family: Inter, sans-serif;
-        font-size: 0.85rem;
-        font-weight: 500;
-        color: var(--sand);
+        font: 500 0.875rem/1.6 Inter, sans-serif;
+        color: var(--sand-light);
         direction: ltr;
         text-align: right;
-        margin-bottom: 0.2rem;
       }
       .project-card .summary {
-        color: var(--muted);
-        margin-block: 0.6rem 1rem;
-        font-size: 0.98rem;
+        color: var(--on-void-muted);
+        margin-block: 0.5rem 1.1rem;
       }
       .project-card li {
         position: relative;
-        padding-block: 0.42rem;
-        padding-inline-start: 1.1rem;
-        border-top: 1px solid var(--line);
-        font-size: 0.95rem;
+        padding-block: 0.5rem;
+        padding-inline-start: 1.15rem;
+        border-top: 1px solid var(--void-line);
+        font-size: 1rem;
+        line-height: 1.7;
       }
       .project-card li::before {
         content: "";
         position: absolute;
         inset-inline-start: 0;
-        top: 1.1rem;
+        top: 1.2rem;
         width: 0.3rem;
         height: 0.3rem;
-        background: var(--sand);
+        background: var(--sand-light);
       }
       .project-card .text-link {
         margin-top: auto;
-        padding-top: 1.25rem;
+        padding-top: 1.3rem;
         align-self: flex-start;
       }
       .work-note {
-        margin-top: 1.5rem;
-        font-size: 0.88rem;
-        color: var(--muted);
+        margin-top: 1.25rem;
+        font-size: 0.8125rem;
+        color: var(--on-void-muted);
+      }
+      .cta-band {
+        display: grid;
+        gap: 1.1rem;
+        margin-top: 2.75rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--void-line);
+      }
+      .cta-band p {
+        font-size: 1.3125rem;
+        font-weight: 700;
+        line-height: 1.5;
       }
 
-      /* How it works */
-      .offer-grid {
+      /* How we work */
+      .steps {
         display: grid;
-        gap: 0;
         margin-top: 2.5rem;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: var(--void);
+        border: 1px solid var(--paper-line);
+        border-radius: 10px;
+        background: var(--paper-bright);
         overflow: hidden;
       }
-      .offer-section {
-        background: var(--paper);
-      }
-      .offer-card {
+      .step {
+        display: flex;
+        flex-direction: column;
         padding: 1.5rem 1.35rem 1.7rem;
-        border-bottom: 1px solid var(--line);
+        border-bottom: 1px solid var(--paper-line);
       }
-      .offer-card:last-child {
+      .step:last-child {
         border-bottom: 0;
       }
-      .offer-tag {
+      .step-tag {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        font-size: 0.8rem;
-        color: var(--muted);
-        margin-bottom: 1rem;
+        font-size: var(--text-small);
+        color: var(--ink-muted);
+        margin-bottom: 0.9rem;
       }
-      .offer-tag b {
-        font: 400 0.72rem/1 var(--mono);
-        letter-spacing: 0.08em;
+      .step-type {
         color: var(--sand);
-      }
-      .offer-card h3 {
-        font-size: 1.3rem;
-        font-weight: 700;
-        margin-bottom: 0.15rem;
-      }
-      .offer-type {
-        color: var(--sand);
-        font-size: 0.9rem;
+        font-size: 0.9375rem;
         font-weight: 600;
-        margin-bottom: 0.7rem;
+        margin-bottom: 0.6rem;
       }
-      .offer-card p:last-child {
-        color: var(--muted);
-        font-size: 0.97rem;
+      .step > p:last-of-type {
+        color: var(--ink-muted);
+        font-size: 1rem;
+      }
+      /* The free first step is the one the page asks for */
+      .step.is-entry {
+        background: var(--blue);
+        color: #fafafa;
+        border-color: var(--blue);
+      }
+      .step.is-entry .step-tag,
+      .step.is-entry .step-type,
+      .step.is-entry .num,
+      .step.is-entry > p:last-of-type {
+        color: #dbe6fb;
+      }
+      .step.is-entry .text-link {
+        color: #fafafa;
+        margin-top: 1.1rem;
+        align-self: flex-start;
       }
       .pricing-closing {
-        margin-top: 1.4rem;
-        font-weight: 600;
+        margin-top: 1.5rem;
+        font-size: 1.125rem;
+        font-weight: 700;
       }
 
       /* Fit */
       .fit-grid {
         display: grid;
-        gap: 2rem;
+        gap: 2.25rem;
         margin-top: 2.25rem;
       }
       .fit-grid h3 {
-        font-size: 1.05rem;
-        font-weight: 700;
-        margin-bottom: 0.5rem;
+        margin-bottom: 0.6rem;
       }
       .fit-grid li {
-        position: relative;
-        padding-block: 0.6rem;
-        padding-inline-start: 1.7rem;
-        border-top: 1px solid var(--line);
+        display: grid;
+        grid-template-columns: 1.4rem 1fr;
+        gap: 0.5rem;
+        padding-block: 0.7rem;
+        border-top: 1px solid var(--paper-line);
       }
       .fit-grid li::before {
-        position: absolute;
-        inset-inline-start: 0;
         font-weight: 700;
+        line-height: 1.8;
       }
       .fit-yes li::before {
         content: "✓";
-        color: var(--live);
+        color: #16794c;
       }
       .fit-no li::before {
         content: "✕";
         color: var(--sand);
       }
+      .fit-no {
+        color: var(--ink-muted);
+      }
+      .fit-no h3 {
+        color: var(--ink);
+      }
 
-      /* Founder */
+      /* Founder: a statement, not a card */
       .founder {
-        border-top: 1px solid var(--line);
+        border-top: 1px solid var(--paper-line);
       }
-      .founder-layout {
-        display: grid;
-        gap: 1.5rem;
-        align-items: start;
+      .founder blockquote {
+        margin: 0;
+        max-width: 46rem;
       }
-      .avatar {
-        width: 5rem;
-        height: 5rem;
-        border-radius: 50%;
-        border: 1px solid var(--line);
-        background: var(--surface);
-        color: var(--blue);
-        display: grid;
-        place-items: center;
-        font-size: 1.8rem;
-        font-weight: 700;
-        object-fit: cover;
+      .founder blockquote p {
+        font-size: clamp(1.35rem, 3.6vw, 1.9rem);
+        font-weight: 600;
+        line-height: 1.7;
+        text-wrap: pretty;
       }
-      .founder p {
-        font-size: 1.15rem;
-        max-width: 38rem;
-      }
-      .founder p + p {
-        margin-top: 0.8rem;
+      .founder footer {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        margin-top: 1.5rem;
+        color: var(--ink-muted);
         font-size: 1rem;
-        color: var(--muted);
+      }
+      .founder footer::before {
+        content: "";
+        width: 2.25rem;
+        height: 1px;
+        background: var(--sand);
+      }
+      .founder footer b {
+        color: var(--ink);
+        font-weight: 700;
+      }
+      .founder .portrait {
+        width: 3.5rem;
+        height: 3.5rem;
+        border-radius: 50%;
+        object-fit: cover;
       }
 
       /* FAQ */
@@ -670,20 +854,22 @@
         gap: 2rem;
       }
       .faq-item {
-        border-top: 1px solid var(--line);
-        padding-block: 1.1rem;
+        border-top: 1px solid var(--paper-line);
       }
       .faq-item:last-child {
-        border-bottom: 1px solid var(--line);
+        border-bottom: 1px solid var(--paper-line);
       }
       .faq-item summary {
         display: flex;
         justify-content: space-between;
+        align-items: center;
         gap: 1rem;
+        padding-block: 1.15rem;
         cursor: pointer;
         list-style: none;
-        font-weight: 600;
-        font-size: 1.05rem;
+        font-weight: 700;
+        font-size: 1.125rem;
+        line-height: 1.6;
       }
       .faq-item summary::-webkit-details-marker {
         display: none;
@@ -691,72 +877,112 @@
       .faq-item summary::after {
         content: "+";
         color: var(--sand);
-        font-size: 1.35rem;
-        line-height: 1.3;
-        font-weight: 400;
+        font: 400 1.5rem/1 Inter, sans-serif;
         transition: rotate 0.3s var(--ease);
       }
       .faq-item[open] summary::after {
         rotate: 45deg;
       }
       .faq-item p {
-        margin-top: 0.6rem;
-        color: var(--muted);
+        padding-bottom: 1.25rem;
+        color: var(--ink-muted);
         max-width: 42rem;
       }
 
-      /* Final call: the dark band */
-      .final-cta {
-        background: var(--night);
-        color: #fafafa;
+      /* Final call */
+      .final-cta .container {
+        display: grid;
+        gap: 2.5rem;
       }
-      .final-cta .eyebrow,
-      .final-cta em {
-        color: var(--sand-light);
+      .final-cta .lead {
+        font-size: var(--text-lead);
+        color: var(--on-void-muted);
+        max-width: 32rem;
+        margin-block: 1.2rem 1.9rem;
       }
-      .final-cta .eyebrow::before {
-        background: var(--sand-light);
+      .final-cta .button {
+        width: 100%;
       }
-      .final-cta p {
-        color: var(--night-muted);
-        max-width: 34rem;
-        margin-block: 1.2rem 2rem;
+      .next-steps {
+        border: 1px solid var(--void-line);
+        border-radius: 10px;
+        background: var(--void-panel);
+        padding: 0.4rem 1.35rem;
+        align-self: start;
+      }
+      .next-steps h3 {
+        font-size: var(--text-small);
+        font-weight: 600;
+        color: var(--on-void-muted);
+        padding-block: 1rem 0.8rem;
+      }
+      .next-steps li {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: baseline;
+        gap: 1rem;
+        padding-block: 0.9rem;
+        border-top: 1px solid var(--void-line);
+        font-weight: 600;
+        line-height: 1.7;
       }
 
-      footer {
-        background: var(--night);
-        color: var(--night-muted);
-        border-top: 1px solid var(--night-line);
-        font-size: 0.85rem;
-        padding-block: 1.6rem;
+      .site-footer {
+        border-top: 1px solid var(--void-line);
+        color: var(--on-void-muted);
+        font-size: var(--text-small);
+        padding-block: 1.6rem 6.5rem;
       }
-      footer .container {
-        display: grid;
-        gap: 0.35rem;
+      .site-footer .container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.4rem 1.5rem;
       }
-      footer a {
+      .site-footer a {
         text-underline-offset: 0.3em;
       }
 
+      /* Phone: the action follows the reader once the first button scrolls away */
       .sticky {
         position: fixed;
         inset-inline: 0;
         bottom: 0;
         z-index: 10;
-        background: var(--void);
-        border-top: 1px solid var(--line);
+        background: rgb(9 9 11 / 0.94);
+        border-top: 1px solid var(--void-line);
         padding: 0.7rem var(--gutter) calc(0.7rem + env(safe-area-inset-bottom));
+        transform: translateY(110%);
+        transition: transform 0.45s var(--ease);
+      }
+      .sticky.on {
+        transform: none;
       }
       .sticky .button {
         width: 100%;
       }
 
       @media (min-width: 46rem) {
+        .hero .button,
+        .final-cta .button {
+          width: auto;
+        }
+        .hero-micro {
+          text-align: start;
+        }
+        .proof-strip .container {
+          grid-template-columns: auto 1fr 1fr;
+          align-items: center;
+          gap: 2.5rem;
+        }
+        .proof-strip a {
+          justify-content: flex-start;
+        }
         .pain-grid {
-          grid-template-columns: repeat(2, 1fr);
+          grid-template-columns: 1fr 1fr;
         }
         .pain-item {
-          border-inline-end: 1px solid var(--line);
+          border-inline-end: 1px solid var(--paper-line);
         }
         .pain-item:nth-child(2n) {
           border-inline-end: 0;
@@ -764,34 +990,58 @@
         .pain-item:nth-last-child(-n + 2) {
           border-bottom: 0;
         }
+        .capability-head,
+        .capability-row {
+          grid-template-columns: 1.1fr 1.15fr 1.15fr;
+          align-items: center;
+          gap: 1.5rem;
+        }
+        .capability-row .from::before {
+          content: none;
+        }
+        .capability-head {
+          display: grid;
+          padding-block: 0.8rem;
+          border-bottom: 1px solid var(--paper-line);
+          font-size: var(--text-small);
+          font-weight: 600;
+          color: var(--ink-muted);
+        }
         .projects-grid,
         .fit-grid {
           grid-template-columns: 1fr 1fr;
         }
-        .capability-row {
-          grid-template-columns: 1.1fr 1.2fr 1.2fr;
+        .cta-band {
+          grid-template-columns: 1fr auto;
           align-items: center;
-          gap: 1.5rem;
         }
-        .founder-layout {
-          grid-template-columns: auto 1fr;
-          gap: 2.25rem;
+        .steps {
+          grid-template-columns: 1fr 1fr;
+        }
+        .step {
+          border-inline-end: 1px solid var(--paper-line);
+        }
+        .step:nth-child(2n) {
+          border-inline-end: 0;
+        }
+        .step:nth-last-child(-n + 2) {
+          border-bottom: 0;
         }
       }
       @media (min-width: 64rem) {
-        body {
-          padding-bottom: 0;
+        .site-header .button {
+          display: inline-flex;
         }
         .sticky {
           display: none;
         }
-        .header-actions .button {
-          display: inline-flex;
+        .site-footer {
+          padding-bottom: 1.6rem;
         }
         .hero-layout {
-          grid-template-columns: 1fr 1.05fr;
+          grid-template-columns: 1fr 1.08fr;
           align-items: center;
-          gap: 4rem;
+          gap: 4.5rem;
         }
         .heading-row {
           grid-template-columns: 1.2fr 0.8fr;
@@ -801,27 +1051,38 @@
         .pain-grid {
           grid-template-columns: repeat(4, 1fr);
         }
+        .pain-item {
+          grid-template-columns: 1fr;
+          gap: 1.6rem;
+          padding: 1.5rem 1.4rem 1.7rem;
+        }
         .pain-item,
         .pain-item:nth-child(2n) {
           border-bottom: 0;
-          border-inline-end: 1px solid var(--line);
+          border-inline-end: 1px solid var(--paper-line);
         }
         .pain-item:last-child {
           border-inline-end: 0;
         }
-        .offer-grid {
+        .steps {
           grid-template-columns: repeat(4, 1fr);
         }
-        .offer-card {
+        .step,
+        .step:nth-child(2n) {
           border-bottom: 0;
-          border-inline-end: 1px solid var(--line);
+          border-inline-end: 1px solid var(--paper-line);
         }
-        .offer-card:last-child {
+        .step:last-child {
           border-inline-end: 0;
         }
         .faq-layout {
           grid-template-columns: 0.8fr 1.2fr;
           gap: 4rem;
+        }
+        .final-cta .container {
+          grid-template-columns: 1.15fr 0.85fr;
+          align-items: center;
+          gap: 4.5rem;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -842,57 +1103,69 @@
       Setup needed: add your WhatsApp number to the CONFIG block near the bottom of public/sa/index.html. Visitors cannot message you until you do.
     </div>
 
-    <header class="site-header">
-      <div class="container">
-        <a class="brand" href="#top" aria-label="إتقان تك">
-          <img src="/brand/itqan-dark.svg" width="253" height="118" alt="Itqan Tech" />
-        </a>
-        <div class="header-actions">
-          <a class="lang-link" href="/" lang="en" dir="ltr">English site</a>
-          <a class="button" data-wa href="#contact">احجز جلسة تشخيص مجانية</a>
+    <div class="on-dark hero">
+      <header class="site-header">
+        <div class="container">
+          <a class="brand" href="#top" aria-label="إتقان تك">
+            <img src="/brand/itqan-light.svg" width="253" height="129" alt="Itqan Tech" />
+          </a>
+          <a class="button small" data-wa href="#contact">احجز جلسة تشخيص مجانية</a>
         </div>
-      </div>
-    </header>
+      </header>
 
-    <main id="top">
-      <section class="hero">
-        <div class="container hero-layout">
+      <div class="container hero-layout" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow">لأصحاب الشركات من 10 إلى 100 موظف</p>
+          <h1>شركتك كبرت، وشغلها ما زال <em>على إكسل وواتساب؟</em></h1>
+          <p class="hero-description">
+            إتقان تك تبني لك نظاماً داخلياً واحداً على مقاس طريقة شغلك: الموافقات، التقارير، وتكاليف المشاريع في مكان واحد.
+          </p>
           <div>
-            <p class="eyebrow">أنظمة داخلية · أتمتة بالذكاء الاصطناعي</p>
-            <h1>شركتك كبرت، وشغلها ما زال <em>على إكسل وواتساب؟</em></h1>
-            <p class="hero-description">
-              إتقان تك تبني لك نظاماً داخلياً واحداً على مقاس طريقة شغلك: الموافقات، التقارير، وتكاليف المشاريع في مكان واحد. نحدد النطاق، نتفق على سعر ثابت، وتشوف التقدم كل أسبوع.
-            </p>
-            <a class="button" data-wa href="#contact">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.300 7.400L3 21l2.100-5.700A8.400 8.400 0 1 1 21 11.500Z" /></svg>
+            <a class="button" id="hero-cta" data-wa href="#contact">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5Z" /></svg>
               احجز جلسة تشخيص مجانية
             </a>
             <p class="hero-micro">20 دقيقة على الواتساب. بدون عرض بيع، وبدون أي التزام.</p>
           </div>
-
-          <figure class="hero-visual">
-            <p class="stage-label">اليوم</p>
-            <ul class="files" aria-label="ملفات إكسل متفرقة">
-              <li>المبيعات_نهائي.xlsx</li>
-              <li>المبيعات_نهائي2.xlsx</li>
-              <li>نهائي_معدل_أحمد.xlsx</li>
-              <li>تقرير_مارس (1).xlsx</li>
-            </ul>
-            <p class="stage-label">بعد النظام</p>
-            <div class="capture">
-              <img
-                src="/motion/core-en/assets/poster-light.webp"
-                width="1440"
-                height="900"
-                alt="شاشة المصروفات في نظام Core En: توزيع المصروفات حسب الفئة، المصروفات الشهرية، وجدول القيود."
-              />
-            </div>
-            <figcaption>تطبيق حقيقي من شغلنا، معروض ببيانات تجريبية.</figcaption>
-          </figure>
+          <ul class="assurances">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>سعر ثابت قبل أن يبدأ البناء</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>عرض للتقدم كل أسبوع</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>الكود ملكك</li>
+          </ul>
         </div>
-      </section>
 
-      <section class="section">
+        <figure class="hero-visual">
+          <p class="stage-label">اليوم</p>
+          <div class="chaos" aria-hidden="true">
+            <span class="chip">المبيعات_نهائي.xlsx</span>
+            <span class="chip">المبيعات_نهائي2.xlsx</span>
+            <span class="chip">نهائي_معدل_أحمد.xlsx</span>
+            <span class="bubble">وين آخر نسخة من الملف؟</span>
+          </div>
+          <p class="stage-label">بعد النظام</p>
+          <div class="frame">
+            <img
+              src="/motion/core-en/assets/poster.webp"
+              width="1440"
+              height="900"
+              alt="شاشة المصروفات في نظام Core En: توزيع المصروفات حسب الفئة، المصروفات الشهرية، وجدول القيود."
+            />
+          </div>
+          <figcaption>تطبيق حقيقي من شغلنا، معروض ببيانات تجريبية.</figcaption>
+        </figure>
+      </div>
+
+      <div class="proof-strip">
+        <div class="container">
+          <span class="label">من شغلنا</span>
+          <a href="#work"><span>نظام إدارة شركة هندسية</span><span class="status is-live">يعمل الآن</span></a>
+          <a href="#work"><span>نظام عملاء ومخزون لشركة عقارية</span><span class="status">قيد البناء</span></a>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <section class="section paper">
         <div class="container">
           <div class="heading-row">
             <div>
@@ -903,83 +1176,73 @@
           </div>
           <div class="pain-grid">
             <div class="pain-item">
-              <div class="pain-item-top">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2" /><path d="M4 16V5a2 2 0 0 1 2-2h11" /></svg>
-                <span class="latin">01</span>
-              </div>
+              <span class="num">01</span>
               <p>نفس البيانات تُكتب في ثلاثة أماكن</p>
             </div>
             <div class="pain-item">
-              <div class="pain-item-top">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" /></svg>
-                <span class="latin">02</span>
-              </div>
+              <span class="num">02</span>
               <p>الموافقات تضيع بين رسائل الواتساب</p>
             </div>
             <div class="pain-item">
-              <div class="pain-item-top">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" /><path d="M14 3v5h5M9 13h6M9 17h6" /></svg>
-                <span class="latin">03</span>
-              </div>
+              <span class="num">03</span>
               <p>التقرير يأخذ يوماً كاملاً لتجميعه</p>
             </div>
             <div class="pain-item">
-              <div class="pain-item-top">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" /><circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" /></svg>
-                <span class="latin">04</span>
-              </div>
+              <span class="num">04</span>
               <p>برامج جاهزة تناسب شغلك تقريباً، وليس تماماً</p>
             </div>
           </div>
-          <p class="problem-closing">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4v7a4 4 0 0 1-4 4H4" /><path d="m9 10-5 5 5 5" /></svg>
-            كل حل مؤقت يأخذ من وقت فريقك، كل أسبوع.
-          </p>
+          <p class="problem-closing"><b>كل حل مؤقت يأخذ من وقت فريقك،</b> كل أسبوع.</p>
         </div>
       </section>
 
-      <section class="section" style="padding-top: 0">
+      <section class="section bright">
         <div class="container">
           <p class="eyebrow">ماذا نبني</p>
           <h2>نظام واحد، <em>مبني على طريقة شغل فريقك.</em></h2>
           <div class="capabilities">
+            <div class="capability-head" aria-hidden="true">
+              <span>ماذا نبني</span>
+              <span>اليوم</span>
+              <span>مع النظام</span>
+            </div>
             <div class="capability-row">
               <h3>أنظمة التشغيل</h3>
               <p class="from">رسائل واتساب وخطوات يدوية</p>
-              <p class="to"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>أدوار وموافقات وتقارير</p>
+              <p class="to"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>أدوار وموافقات وتقارير</p>
             </div>
             <div class="capability-row">
               <h3>لوحات المتابعة والتقارير</h3>
               <p class="from">تقارير تأخذ يوماً لتجميعها</p>
-              <p class="to"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>لوحات وتقارير من بيانات الشغل نفسها</p>
+              <p class="to"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>لوحات وتقارير من بيانات الشغل نفسها</p>
             </div>
             <div class="capability-row">
               <h3>إدارة العملاء والمبيعات</h3>
               <p class="from">برامج جاهزة تناسب تقريباً</p>
-              <p class="to"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>مسار عمل مبني على فريقك</p>
+              <p class="to"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>مسار عمل مبني على فريقك</p>
             </div>
             <div class="capability-row">
               <h3>ربط الأدوات التي تستخدمها</h3>
               <p class="from">نفس البيانات تُكتب في ثلاثة أماكن</p>
-              <p class="to"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>أدوات مترابطة</p>
+              <p class="to"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>أدوات مترابطة</p>
             </div>
             <div class="capability-row">
               <h3>أتمتة الشغل المتكرر بالذكاء الاصطناعي</h3>
-              <p class="from">إدخال بيانات، متابعات، ملخصات، وتوزيع طلبات</p>
-              <p class="to"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>أتمتة حيث تفيد فعلاً</p>
+              <p class="from">إدخال بيانات ومتابعات وملخصات يدوية</p>
+              <p class="to"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>أتمتة حيث تفيد فعلاً</p>
             </div>
           </div>
           <p class="ai-note">الذكاء الاصطناعي يجهّز، وموظفك يراجع ويعتمد.</p>
         </div>
       </section>
 
-      <section class="section work-section">
+      <section class="section on-dark" id="work">
         <div class="container">
           <p class="eyebrow">من شغلنا</p>
           <h2>أنظمة داخلية، <em>مبنية على الشغل نفسه.</em></h2>
           <div class="projects-grid">
             <article class="project-card">
-              <img src="/motion/core-en/assets/poster-small-light.webp" width="720" height="450" loading="lazy" alt="لقطة من نظام Core En ببيانات تجريبية" />
+              <img src="/motion/core-en/assets/poster-small.webp" width="720" height="450" loading="lazy" alt="لقطة من نظام Core En ببيانات تجريبية" />
               <div class="project-body">
                 <div class="project-meta">
                   <span>هندسة · تطبيق ويب</span>
@@ -1003,7 +1266,7 @@
             </article>
 
             <article class="project-card">
-              <img src="/motion/middlemen-mdos/assets/poster-small-light.webp" width="720" height="450" loading="lazy" alt="لقطة من نظام Middlemen MDOS ببيانات تجريبية" />
+              <img src="/motion/middlemen-mdos/assets/poster-small.webp" width="720" height="450" loading="lazy" alt="لقطة من نظام Middlemen MDOS ببيانات تجريبية" />
               <div class="project-body">
                 <div class="project-meta">
                   <span>عقارات · ويب + iOS</span>
@@ -1026,36 +1289,44 @@
             </article>
           </div>
           <p class="work-note">اللقطات من التطبيقات نفسها، ببيانات تجريبية. الأرقام الظاهرة فيها ليست نتائج عملاء.</p>
+          <div class="cta-band">
+            <p>عندك شغل يشبه هذا؟ نبدأ بعشرين دقيقة.</p>
+            <a class="button" data-wa href="#contact">احجز جلسة تشخيص مجانية</a>
+          </div>
         </div>
       </section>
 
-      <section class="section offer-section">
+      <section class="section paper">
         <div class="container">
           <p class="eyebrow">كيف نشتغل</p>
           <h2>تشخيص، مخطط، <em>بناء، ثم رعاية.</em></h2>
-          <div class="offer-grid">
-            <div class="offer-card">
-              <p class="offer-tag"><b>01</b><span>مجانية · 20 دقيقة</span></p>
+          <div class="steps">
+            <div class="step is-entry">
+              <p class="step-tag"><span class="num">01</span><span>مجانية · 20 دقيقة</span></p>
               <h3>جلسة تشخيص</h3>
-              <p class="offer-type">على الواتساب</p>
+              <p class="step-type">على الواتساب</p>
               <p>نفهم أين يتعطل الشغل عندك اليوم، ونقول لك بصراحة هل نظام مخصص يفيدك أو لا.</p>
+              <a class="text-link" data-wa href="#contact">
+                ابدأ من هنا
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+              </a>
             </div>
-            <div class="offer-card">
-              <p class="offer-tag"><b>02</b><span>سعر ثابت</span></p>
+            <div class="step">
+              <p class="step-tag"><span class="num">02</span><span>سعر ثابت</span></p>
               <h3>المخطط</h3>
-              <p class="offer-type">دراسة مدفوعة ومواصفات مكتوبة</p>
+              <p class="step-type">دراسة مدفوعة ومواصفات مكتوبة</p>
               <p>نرسم مسارات شغلك وبياناتك، نتفق على ما يدخل وما لا يدخل، وتستلم مواصفات مكتوبة بسعر ثابت للبناء. قيمة المخطط تُخصم من البناء إذا بدأنا خلال 30 يوماً.</p>
             </div>
-            <div class="offer-card">
-              <p class="offer-tag"><b>03</b><span>سعر ثابت</span></p>
+            <div class="step">
+              <p class="step-tag"><span class="num">03</span><span>سعر ثابت</span></p>
               <h3>البناء</h3>
-              <p class="offer-type">يُدفع على مراحل</p>
+              <p class="step-type">يُدفع على مراحل</p>
               <p>نبني ما حدده المخطط، بالسعر الذي حدده، مع عرض للتقدم كل أسبوع. والكود ملكك.</p>
             </div>
-            <div class="offer-card">
-              <p class="offer-tag"><b>04</b><span>شهري</span></p>
+            <div class="step">
+              <p class="step-tag"><span class="num">04</span><span>شهري</span></p>
               <h3>الرعاية</h3>
-              <p class="offer-type">دعم وتعديلات بعد التسليم</p>
+              <p class="step-type">دعم وتعديلات بعد التسليم</p>
               <p>استضافة ومراقبة وإصلاحات وتعديلات صغيرة، ليواكب النظام فريقك.</p>
             </div>
           </div>
@@ -1063,7 +1334,7 @@
         </div>
       </section>
 
-      <section class="section">
+      <section class="section bright">
         <div class="container">
           <p class="eyebrow">قبل ما تراسلنا</p>
           <h2>هل نحن <em>مناسبون لك؟</em></h2>
@@ -1088,19 +1359,20 @@
         </div>
       </section>
 
-      <section class="section founder">
-        <div class="container founder-layout">
-          <!-- Swap for your photo: <img class="avatar" src="/sa/abdelrahman.jpg" width="160" height="160" alt="عبدالرحمن أحمد" /> -->
-          <div class="avatar" aria-hidden="true">ع</div>
-          <div>
-            <p class="eyebrow">مع من ستتكلم</p>
-            <p>أنا عبدالرحمن أحمد، مؤسس إتقان تك. أنا من يرد عليك في الواتساب، وأنا من يحضر الجلسة.</p>
-            <p>لا مندوب مبيعات، ولا رد آلي.</p>
-          </div>
+      <section class="section bright founder">
+        <div class="container">
+          <p class="eyebrow">مع من ستتكلم</p>
+          <blockquote>
+            <p>أنا من يرد عليك في الواتساب، وأنا من يحضر الجلسة. لا مندوب مبيعات، ولا رد آلي.</p>
+            <footer>
+              <!-- Optional photo: add <img class="portrait" src="/sa/abdelrahman.jpg" width="112" height="112" alt="" /> before the name. -->
+              <span><b>عبدالرحمن أحمد</b> · مؤسس إتقان تك</span>
+            </footer>
+          </blockquote>
         </div>
       </section>
 
-      <section class="section" style="padding-top: 0">
+      <section class="section paper">
         <div class="container faq-layout">
           <div>
             <p class="eyebrow">أسئلة تتكرر</p>
@@ -1135,27 +1407,37 @@
         </div>
       </section>
 
-      <section class="section final-cta" id="contact">
+      <section class="section on-dark final-cta" id="contact">
         <div class="container">
-          <p class="eyebrow">ابدأ من هنا</p>
-          <h2>قل لنا أين <em>يتعطل الشغل عندك.</em></h2>
-          <p>أرسل نشاط شركتك وعدد الموظفين، ونحدد موعد جلسة التشخيص. 20 دقيقة، مجانية، وبدون أي التزام.</p>
-          <a class="button" data-wa href="#contact">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.300 7.400L3 21l2.100-5.700A8.400 8.400 0 1 1 21 11.500Z" /></svg>
-            راسلنا على الواتساب
-          </a>
+          <div>
+            <p class="eyebrow">ابدأ من هنا</p>
+            <h2>قل لنا أين <em>يتعطل الشغل عندك.</em></h2>
+            <p class="lead">جلسة تشخيص، 20 دقيقة، مجانية، وبدون أي التزام.</p>
+            <a class="button" data-wa href="#contact">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5Z" /></svg>
+              راسلنا على الواتساب
+            </a>
+          </div>
+          <div class="next-steps">
+            <h3>ماذا يحدث بعد الضغط؟</h3>
+            <ol>
+              <li><span class="num">01</span>تُفتح محادثة واتساب برسالة جاهزة.</li>
+              <li><span class="num">02</span>تكتب نشاط شركتك وعدد الموظفين.</li>
+              <li><span class="num">03</span>نحدد موعداً لعشرين دقيقة.</li>
+            </ol>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer>
+    <footer class="on-dark site-footer">
       <div class="container">
         <span>إتقان تك · أنظمة داخلية وأتمتة بالذكاء الاصطناعي</span>
-        <span><a href="/" lang="en" dir="ltr">itqantech.org</a></span>
+        <a href="/" lang="en" dir="ltr">itqantech.org</a>
       </div>
     </footer>
 
-    <div class="sticky">
+    <div class="sticky" id="sticky">
       <a class="button" data-wa href="#contact">احجز جلسة تشخيص مجانية</a>
     </div>
 
@@ -1195,6 +1477,27 @@
             if (window.fbq) fbq("track", "Contact");
           });
         });
+      })();
+
+      // Phone: show the bottom button only after the first one has scrolled away.
+      (function () {
+        var bar = document.getElementById("sticky");
+        var first = document.getElementById("hero-cta");
+        if (!("IntersectionObserver" in window)) {
+          bar.classList.add("on");
+          return;
+        }
+        // Hidden while the first button or the closing section is on screen.
+        var seen = new Set();
+        var watch = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) seen.add(e.target);
+            else seen.delete(e.target);
+          });
+          bar.classList.toggle("on", seen.size === 0);
+        });
+        watch.observe(first);
+        watch.observe(document.getElementById("contact"));
       })();
 
       // Meta pixel: loads only when an ID is set above.
